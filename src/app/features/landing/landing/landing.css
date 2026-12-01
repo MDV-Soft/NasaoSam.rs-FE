@@ -1347,19 +1347,26 @@ svg {
   }
 }
 
-/* ---------- Korak 4: predaja ---------- */
+/* ---------- Korak 4: primopredaja (nalazač → NasaoSam → vlasnik) ---------- */
 .handoff {
+  --person: 3rem;
+  --mark: 2.75rem;
+  --parcel: 2.25rem;
+
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  max-width: 17rem;
+  max-width: 18rem;
+  /* mesto za natpise ispod krugova i platforme */
+  padding-bottom: 1.5rem;
 }
 
 .person {
+  position: relative;
   display: grid;
-  flex: 0 0 3rem;
+  flex: 0 0 var(--person);
   place-items: center;
-  height: 3rem;
+  height: var(--person);
   font-weight: 700;
   color: #fff;
   border-radius: 50%;
@@ -1371,62 +1378,150 @@ svg {
 
 .person-owner {
   background: var(--owner);
-  animation: receive 3.2s ease-out infinite;
+  animation: receive 4s ease-out infinite;
+}
+
+.person-label,
+.middleman-label {
+  position: absolute;
+  left: 50%;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.person-label {
+  top: calc(var(--person) + 0.4rem);
+  color: var(--text-muted);
 }
 
 .track {
   position: relative;
   flex: 1;
-  height: 2.25rem;
+  height: var(--mark);
   background: linear-gradient(var(--border), var(--border)) center / 100% 2px no-repeat;
+}
+
+/* Platforma: oznaka sa početne na sredini puta, paket ulazi ispod nje i izlazi sa druge strane */
+.middleman {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 2;
+  width: var(--mark);
+  height: var(--mark);
+  transform: translateX(-50%);
+}
+
+.middleman-mark {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: #fff;
+  background: var(--teal);
+  border-radius: 0.8rem;
+  animation: station 4s ease-out infinite;
+}
+
+.middleman-mark svg {
+  width: 1.4rem;
+}
+
+.middleman-label {
+  /* na istoj visini kao natpisi ispod krugova (staza je vertikalno centrirana u redu) */
+  top: calc((var(--person) + var(--mark)) / 2 + 0.4rem);
+  color: var(--teal);
 }
 
 .parcel {
   position: absolute;
-  top: 0;
+  top: calc((var(--mark) - var(--parcel)) / 2);
   left: 0;
+  z-index: 1;
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: var(--parcel);
+  height: var(--parcel);
   color: var(--teal);
   background: #fff;
   border: 1px solid var(--border);
   border-radius: 0.6rem;
-  animation: carry 3.2s var(--ease) infinite;
+  animation: carry 4s var(--ease) infinite;
 }
 
 .parcel svg {
   width: 1.2rem;
 }
 
+/* Paket: kreće od nalazača, nestaje u platformi, pa izlazi i stiže do vlasnika */
 @keyframes carry {
   0%,
-  10% {
+  8% {
     left: 0;
     opacity: 0;
   }
-  20% {
+  14% {
+    left: 0;
     opacity: 1;
   }
-  65%,
-  80% {
-    left: calc(100% - 2.25rem);
+  34%,
+  46% {
+    left: calc(50% - var(--parcel) / 2);
     opacity: 1;
   }
-  95%,
+  68%,
+  82% {
+    left: calc(100% - var(--parcel));
+    opacity: 1;
+  }
+  94%,
   100% {
-    left: calc(100% - 2.25rem);
+    left: calc(100% - var(--parcel));
     opacity: 0;
+  }
+}
+
+@keyframes station {
+  0%,
+  30% {
+    box-shadow: 0 0 0 0 rgba(15, 76, 92, 0.5);
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.08);
+  }
+  50%,
+  100% {
+    box-shadow: 0 0 0 0.7rem rgba(15, 76, 92, 0);
+    transform: scale(1);
+  }
+}
+
+/* Uzak ekran: kartica je uska, pa se sve smanji da paket ima gde da putuje */
+@media (max-width: 380px) {
+  .handoff {
+    --person: 2.5rem;
+    --mark: 2.4rem;
+    --parcel: 1.9rem;
+  }
+
+  .parcel svg {
+    width: 1rem;
+  }
+
+  .middleman-mark svg {
+    width: 1.2rem;
   }
 }
 
 @keyframes receive {
   0%,
-  60% {
+  66% {
     box-shadow: 0 0 0 0 rgba(47, 143, 131, 0.6);
   }
-  85%,
+  90%,
   100% {
     box-shadow: 0 0 0 0.75rem rgba(47, 143, 131, 0);
   }
