@@ -566,22 +566,30 @@
         </div>
       </li>
 
-      <!-- 4. Dostava: nema primopredaje između ljudi, predmet dostavlja kurirska služba -->
+      <!-- 4. Primopredaja: nalazač i vlasnik se ne kontaktiraju, predmet prolazi kroz nas -->
       <li class="step">
         <div class="step-head reveal">
           <span class="step-badge">4</span>
-          <h3>Dostava</h3>
+          <h3>Primopredaja</h3>
           <span class="step-number">04</span>
         </div>
 
         <article class="joint joint-final reveal">
           <div class="handoff" aria-hidden="true">
-            <span class="person person-finder">N</span>
+            <span class="person person-finder">
+              N
+              <span class="person-label">Nalazač</span>
+            </span>
             <span class="track">
-              <!-- Kurir je usputna stanica: paket se tu zadrži, pa nastavlja ka vlasniku -->
-              <span class="courier">
-                <span class="courier-dot"></span>
-                <span class="courier-label">Kurir</span>
+              <!-- Platforma je posrednik: paket ulazi kod nas, pa tek odatle ide vlasniku -->
+              <span class="middleman">
+                <span class="middleman-mark">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" />
+                    <circle cx="12" cy="10" r="2.5" />
+                  </svg>
+                </span>
+                <span class="middleman-label">NasaoSam</span>
               </span>
               <span class="parcel">
                 <svg viewBox="0 0 24 24">
@@ -590,13 +598,16 @@
                 </svg>
               </span>
             </span>
-            <span class="person person-owner">V</span>
+            <span class="person person-owner">
+              V
+              <span class="person-label">Vlasnik</span>
+            </span>
           </div>
           <div class="joint-text">
-            <h4>Kurir dostavlja predmet vlasniku</h4>
+            <h4>Primopredaju sprovodimo mi</h4>
             <p>
-              Nema susreta ni primopredaje između vas. Kurirska služba preuzima predmet i dostavlja
-              ga vlasniku.
+              Nalazač i vlasnik nemaju direktan kontakt. Mi preuzimamo predmet od nalazača i
+              predajemo ga vlasniku.
             </p>
           </div>
         </article>
