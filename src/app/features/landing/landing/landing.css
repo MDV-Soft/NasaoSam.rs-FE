@@ -1347,12 +1347,14 @@ svg {
   }
 }
 
-/* ---------- Korak 4: predaja ---------- */
+/* ---------- Korak 4: dostava (nalazač → kurir → vlasnik) ---------- */
 .handoff {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   max-width: 17rem;
+  /* mesto za natpis "Kurir" ispod linije */
+  padding-bottom: 1rem;
 }
 
 .person {
@@ -1371,7 +1373,7 @@ svg {
 
 .person-owner {
   background: var(--owner);
-  animation: receive 3.2s ease-out infinite;
+  animation: receive 4s ease-out infinite;
 }
 
 .track {
@@ -1393,40 +1395,96 @@ svg {
   background: #fff;
   border: 1px solid var(--border);
   border-radius: 0.6rem;
-  animation: carry 3.2s var(--ease) infinite;
+  animation: carry 4s var(--ease) infinite;
+  z-index: 1;
 }
 
 .parcel svg {
   width: 1.2rem;
 }
 
+/* Kurir: tačka na sredini linije sa natpisom ispod; zasvetli kad paket stigne do nje */
+.courier {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+
+.courier-dot {
+  position: absolute;
+  top: -0.45rem;
+  left: -0.45rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  background: var(--teal);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--border);
+  animation: station 4s ease-out infinite;
+}
+
+.courier-label {
+  position: absolute;
+  top: 1.35rem;
+  left: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--teal);
+  transform: translateX(-50%);
+}
+
+/* Paket: kreće od nalazača, zadrži se kod kurira, pa stiže do vlasnika */
 @keyframes carry {
   0%,
-  10% {
+  8% {
     left: 0;
     opacity: 0;
   }
-  20% {
+  14% {
+    left: 0;
     opacity: 1;
   }
-  65%,
-  80% {
+  34%,
+  46% {
+    left: calc(50% - 1.125rem);
+    opacity: 1;
+  }
+  68%,
+  82% {
     left: calc(100% - 2.25rem);
     opacity: 1;
   }
-  95%,
+  94%,
   100% {
     left: calc(100% - 2.25rem);
     opacity: 0;
   }
 }
 
+@keyframes station {
+  0%,
+  30% {
+    box-shadow:
+      0 0 0 1px var(--border),
+      0 0 0 0 rgba(15, 76, 92, 0.5);
+  }
+  50%,
+  100% {
+    box-shadow:
+      0 0 0 1px var(--border),
+      0 0 0 0.6rem rgba(15, 76, 92, 0);
+  }
+}
+
 @keyframes receive {
   0%,
-  60% {
+  66% {
     box-shadow: 0 0 0 0 rgba(47, 143, 131, 0.6);
   }
-  85%,
+  90%,
   100% {
     box-shadow: 0 0 0 0.75rem rgba(47, 143, 131, 0);
   }
